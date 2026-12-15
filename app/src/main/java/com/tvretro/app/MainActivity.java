@@ -6,6 +6,7 @@ import android.os.Bundle;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.WindowManager;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
@@ -15,7 +16,6 @@ public class MainActivity extends Activity {
 
     private WebView web;
     private boolean erro = false;
-    private boolean gradeAberta = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -30,6 +30,14 @@ public class MainActivity extends Activity {
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
         s.setMediaPlaybackRequiresUserGesture(false);
+
+        // Ponte pra página: TVApp.sair() fecha o app (confirmação "Deseja sair?" fica no HTML).
+        web.addJavascriptInterface(new Object() {
+            @JavascriptInterface
+            public void sair() {
+                runOnUiThread(() -> finish());
+            }
+        }, "TVApp");
 
         web.setWebChromeClient(new WebChromeClient());
         web.setWebViewClient(new WebViewClient() {
@@ -109,20 +117,8 @@ public class MainActivity extends Activity {
                 }
                 return true;
             }
-            if (code == KeyEvent.KEYCODE_BACK) {
-                if (gradeAberta) {
-                    finish();                             // segundo Voltar fecha o app
-                } else {
-                    gradeAberta = true;                   // primeiro Voltar abre a grade
-                    web.evaluateJavascript(
-                            "document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'"
-                                    + ",bubbles:true,cancelable:true}));", null);
-                }
-                return true;
-            }
-            if (code == KeyEvent.KEYCODE_DPAD_CENTER || code == KeyEvent.KEYCODE_ENTER) {
-                gradeAberta = false;                      // escolheu canal, grade fechou
-            }
+            // Voltar sempre vai pra página como Escape; quem decide fechar é ela
+            // (guia aberto: fecha o guia; canal: pergunta "Deseja sair? Sim/Não").
             web.evaluateJavascript(
                     "document.dispatchEvent(new KeyboardEvent('keydown',{key:'" + key
                             + "',bubbles:true,cancelable:true}));", null);
