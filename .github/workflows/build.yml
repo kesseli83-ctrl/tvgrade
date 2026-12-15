@@ -27,5 +27,5 @@ jobs:
         with:
           tag_name: apk
           name: TV Retro (APK)
-          files: TVRetro.apk
+          files: TVGrade.apk
           make_latest: true
