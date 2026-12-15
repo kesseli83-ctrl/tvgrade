@@ -7,7 +7,7 @@ android {
     compileSdk 34
 
     defaultConfig {
-        applicationId "com.tvretro.app"
+        applicationId "com.tvretro.grade"
         minSdk 21
         targetSdk 34
         versionCode 1
