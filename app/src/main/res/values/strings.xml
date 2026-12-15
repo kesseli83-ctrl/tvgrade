@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TV Retrô</string>
+    <!-- TROQUE o endereço abaixo pelo link do SEU site no Netlify (com https://) -->
+    <string name="start_url">https://tv-retro.kesseli83.workers.dev</string>
+</resources>
